@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ripgun Trading Simulator</title>
+    <!-- เชื่อมโยงไฟล์ CSS -->
+    <link rel="stylesheet" href="rip.css">
+    <!-- ใช้ Chart.js ผ่าน CDN เพื่อใช้วาดกราฟหุ้นให้สวยงามและเสถียร -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Gemini Trading SIM</h2>
+        
+        <!-- ส่วนแสดงยอดเงิน -->
+        <div class="balance-card">
+            <span class="label">เงินจำลองคงเหลือ</span>
+            <span id="balance">100,000</span>฿
+        </div>
+
+        <!-- หน้าจอกราฟ -->
+        <div class="chart-container">
+            <canvas id="stockChart"></canvas>
+        </div>
+
+        <!-- ส่วนควบคุมการเล่น -->
+        <div class="control-panel">
+            <div class="input-group">
+                <label for="betAmount">จำนวนเงินเดิมพัน (ต่ำสุด 5,000):</label>
+                <input type="number" id="betAmount" value="50000" min="5000" step="1000">
+            </div>
+
+            <div class="button-group">
+                <button id="btnUp" class="btn btn-up">ทายว่า "ขึ้น" ▲</button>
+                <button id="btnDown" class="btn btn-down">ทายว่า "ลง" ▼</button>
+            </div>
+        </div>
+
+        <!-- ส่วนแสดงผลลัพธ์แต่ละตา -->
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <!-- เชื่อมโยงไฟล์ JS -->
+    <script src="rip.js"></script>
+</body>
+</html>
